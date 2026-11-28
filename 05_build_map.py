@@ -24,7 +24,14 @@ def load_log(path):
                 _, _, idx, sx, sy, syaw = line.split()
                 mounts.append((float(sx), float(sy), float(syaw)))
             elif line.strip() and not line.startswith("#"):
-                rows.append([float(v) for v in line.split()])
+                try:
+                    row = [float(v) for v in line.split()]
+                except ValueError:
+                    row = None
+                if row is None or len(row) != 4 + config.NUM_ULTRASONIC:
+                    print("Skipping malformed log line:", line.strip()[:60])
+                    continue
+                rows.append(row)
     return np.array(mounts), np.array(rows)
 
 
