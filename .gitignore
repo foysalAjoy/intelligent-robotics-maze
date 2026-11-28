@@ -1,0 +1,15 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# The raw image folder is large (8,000 files); it is committed as dataset.zip instead
+dataset/
+
+# Local-only files
+model_previous_run.h5
+submission.zip

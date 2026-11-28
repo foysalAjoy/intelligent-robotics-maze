@@ -1,0 +1,10 @@
+# For Intel Macs. TensorFlow has no Intel-Mac builds after 2.16, so requirements.txt
+# (TensorFlow 2.21) cannot be installed there. Use Python 3.11 or 3.12:
+#   python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements-intel-mac.txt
+# model.h5 (saved in Colab with TensorFlow 2.21 / Keras 3.13) loads with this setup.
+coppeliasim-zmqremoteapi-client==2.0.4
+tensorflow==2.16.2
+keras==3.15.1
+numpy==1.26.4
+opencv-python==4.10.0.84
+matplotlib==3.11.2
